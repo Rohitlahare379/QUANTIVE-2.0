@@ -92,6 +92,17 @@ services:
         condition: service_completed_successfully
     command: python -m app.workers.ws_sharding
 
+  dashboard:
+    build: ../frontend
+    ports:
+      - "${QUANTIVE_DASHBOARD_BIND_ADDRESS:-127.0.0.1}:3000:3000"
+    environment:
+      QUANTIVE_API_URL: http://api:8000
+      QUANTIVE_API_KEY: ${DASHBOARD_API_KEY:?DASHBOARD_API_KEY must be a read-only API key}
+    depends_on:
+      api:
+        condition: service_healthy
+
   minio:
     image: minio/minio:RELEASE.2024-10-13T13-34-11Z
     command: server /data --console-address ":9001"
