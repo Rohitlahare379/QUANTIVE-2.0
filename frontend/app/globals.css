@@ -1,0 +1,35 @@
+:root {
+  --bg: #fff; --fg: #14161a; --muted: #5d6470; --card: #f5f6f8; --line: #e1e4e9;
+  --accent: #2457f5; --ok: #16794a; --warn: #a15c00; --bad: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1013; --fg: #eceef1; --muted: #9aa1ad; --card: #171a1f; --line: #262b33;
+    --accent: #7c9cff; --ok: #4cc38a; --warn: #e0a040; --bad: #ff7b72; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 12px; }
+h2 { font-size: 1.35rem; margin: 48px 0 8px; }
+p.lead { color: var(--muted); max-width: 62ch; font-size: 1.1rem; margin: 0; }
+.muted { color: var(--muted); }
+.hero { padding: 56px 0 8px; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.card h3 { margin: 0 0 6px; font-size: 1rem; }
+.card p { margin: 0; color: var(--muted); font-size: .93rem; }
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin-top: 16px; }
+.flow .step { flex: 1 1 150px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--card); }
+.flow .step b { display: block; margin-bottom: 4px; }
+.flow .step span { font-size: .87rem; color: var(--muted); }
+.stat { font-size: 1.8rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.label { font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: .78rem; border: 1px solid var(--line); margin: 2px 4px 2px 0; }
+.ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+.banner { border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 8px; padding: 12px 14px; background: var(--card); margin-top: 16px; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+ul.plain { padding-left: 18px; margin: 8px 0 0; color: var(--muted); }
+a { color: var(--accent); }
+@media (max-width: 480px) { .hero { padding-top: 32px; } }
