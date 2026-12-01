@@ -260,3 +260,29 @@ def test_production_settings_refuse_development_secrets_and_local_redis_default(
         monkeypatch.delenv(name, raising=False)
     with pytest.raises(ValueError, match="non-development environment cannot use development defaults"):
         Settings(ENVIRONMENT="production")
+
+
+@pytest.mark.asyncio
+async def test_overview_degrades_per_section(async_client):
+    """A failing section reports unavailable instead of failing the page."""
+    from app.api.dependencies import get_db
+
+    class BrokenSession:
+        async def execute(self, *_a, **_k):
+            raise RuntimeError("boom")
+
+        async def rollback(self):
+            pass
+
+    async def broken_db():
+        yield BrokenSession()
+
+    app.dependency_overrides[get_db] = broken_db
+    try:
+        response = await async_client.get("/overview")
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+    assert response.status_code == 200
+    body = response.json()
+    for section in ("market_data", "shards", "pipelines", "strategies"):
+        assert body[section] == {"status": "unavailable"}

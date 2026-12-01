@@ -18,6 +18,7 @@ from app.api.routes.assets import router as assets_router
 from app.api.routes.candles import router as candles_router
 from app.api.routes.sync_status import router as sync_status_router
 from app.api.routes.exports import router as exports_router
+from app.api.routes.overview import router as overview_router
 from app.db.session import engine
 from app.workers.config import close_async_redis_for_current_loop
 
@@ -56,3 +57,4 @@ app.include_router(assets_router, dependencies=[Depends(verify_api_key)])
 app.include_router(candles_router, dependencies=[Depends(verify_api_key)])
 app.include_router(sync_status_router, dependencies=[Depends(verify_api_key)])
 app.include_router(exports_router, dependencies=[Depends(verify_api_key)])
+app.include_router(overview_router, dependencies=[Depends(verify_api_key)])
